@@ -24,6 +24,30 @@
           "value": "这条恒等式求出列步长为四的零位移二项式行列式。对阶数按模四分类，可用阶乘和有理参数的上升阶乘表达 Gamma 函数乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 is included, n=1 through 4 realize the four residues, and all denominator lengths are natural on the specified range. Empty products are 1.",
+        "correspondence": {
+          "conclusion": "The zero-shift determinant equals the displayed factorial product times its mod-four factor.",
+          "correspondence": "The real matrix and positive-base real powers agree with (10.1), and the four Finset.Icc products encode the floor bounds and initial empty products.",
+          "definitions": "Equation (1.2) and the Pochhammer convention after (1.4) give the matrix entries and the rising factors.",
+          "hypotheses": "Positive integer n only, with the indices and product limits determined by n.",
+          "reviewer": "site-review-rtE67WfAMdOnBw6Tbug9HmoulDicRu7KnnODltA_sew",
+          "scope": "One product evaluation for G_{3,0,3,3}, at every n≥1. The same product appears in (10.8) after application of the Gamma recurrence and regrouping of positive factors by residue.",
+          "source_statement": "arXiv:2401.08481v1, §10, Conjecture 21, equation (10.1), p. 32, with the equivalent form in Conjecture 23, equation (10.8), p. 33."
+        },
+        "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports provide the generalized binomial, determinant and real power.",
+        "domains": "Matrix sizes and finite indices are natural. The determinant, generalized binomial entries and product values are real. Upper binomial arguments can be negative.",
+        "evidence": {
+          "audit_sha256": "12579cc475c1a95481ec3c5fe78f2a91f7f9bbf33a11947d5591d073b2e57a85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5dccc020695ddf88c9612fdb28542fe58aa1a09d8ea625d77650d6d50e8f0d1f"
+        },
+        "nonvacuity": "Each positive size gives a defined determinant and a positive, nonzero denominator. At n=1 the determinant and both forms of the product are 2.",
+        "preparer": "site-publication-db1aeb65c941448d5bb5d805214df932c6bf8777",
+        "reviewer": "site-review-rtE67WfAMdOnBw6Tbug9HmoulDicRu7KnnODltA_sew",
+        "source_sha256": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c",
+        "target_digest": "4494fb05044592ed37100e7f310b5b54d1524953627c6cb56932450bc48ea576"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "db1aeb65c941448d5bb5d805214df932c6bf8777",
         "sha256": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4494fb05044592ed37100e7f310b5b54d1524953627c6cb56932450bc48ea576"
     }
   }

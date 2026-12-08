@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the sole entry is 2. At i=4 and j=0 the second upper index is −1 and its generalized binomial is −1.",
+      "clause": "zero-shift-determinant",
+      "conclusion": "The two summands, coefficient 2^i, signed upper arguments, shared lower index and determinant reproduce the left side of (10.1).",
+      "definitions": "Ring.choose has the falling-product convention of (1.2), using division by (4j+3)! over ℝ. The real casts preserve the negative upper argument.",
+      "dependencies": "Mathlib Matrix.of, Matrix.det and Ring.choose with Ring.descPochhammer_eq_factorial_smul_choose.",
+      "hypotheses": "The lower index 4j+3 is always positive, so only the nonnegative lower-index branch of (1.2) is used.",
+      "nonvacuity": "For each n≥1 a finite n-by-n real matrix is defined. Its entries have nonzero factorial denominators.",
+      "quantifiers": "Both matrix coordinates run independently over Fin n, ordered from 0 to n−1.",
+      "scope_and_credit": "Koutschan, Krattenthaler and Schlosser define this determinant on p. 32. In their four-parameter notation it is G_{3,0,3,3}(n).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero gives 1. Floor bounds below 1 give empty outer products.",
+      "clause": "rising-factorial",
+      "conclusion": "KKSConjecture21.rising evaluates the displayed Pochhammer factors.",
+      "definitions": "Finset.range length supplies precisely the offsets 0 through length−1.",
+      "dependencies": "Mathlib finite products over Finset.range.",
+      "hypotheses": "All product lengths in (10.1) are nonnegative on their respective index sets.",
+      "nonvacuity": "The bases 2/3, 1/5, 2/5, 3/5 and 4/5 yield positive factors at each natural offset.",
+      "quantifiers": "The auxiliary definition accepts any real base and natural length.",
+      "scope_and_credit": "This is the rising-factorial convention of the original authors in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sizes 1, 2, 3, 4 exercise all four branches. Natural remainders modulo 4 are strictly below 4.",
+      "clause": "residue-factor",
+      "conclusion": "The final multiplier is exactly the source's piecewise correction.",
+      "definitions": "The remainders 1, 2, 3, 0 give 5^(3/8), 1, 5^(−1/8), 1, respectively.",
+      "dependencies": "Nat.mod and Mathlib Real.rpow_def_of_pos.",
+      "hypotheses": "The real power has positive base 5 and is exp(log(5) times the exponent).",
+      "nonvacuity": "Every branch occurs for infinitely many positive sizes.",
+      "quantifiers": "For positive n each of the four residues has a unique representation in the paper with m≥1.",
+      "scope_and_credit": "The cases are the multiplier of (10.1) in Koutschan–Krattenthaler–Schlosser.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the formula gives 2. Each denominator Pochhammer factor at its first zero-length boundary is 1.",
+      "clause": "all-positive-sizes-product",
+      "conclusion": "The Lean right side contains 2^(n²−n+1), 3^(2n), 5^(−5n²/8+5n/4), (2n)!, (2/3)_n and the product of (6i−4)!/(5i)!. The four positive denominator products and the final multiplier agree with (10.1).",
+      "definitions": "Finset.Icc gives inclusive bounds. Natural division by four implements each floor. In the numerator 2 and 3 use natural powers, and the 5 factor uses the real power.",
+      "dependencies": "The frozen file compiles under Lean 4.35.0 with the pinned Mathlib. The declaration uses propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The sole size hypothesis is 1≤n. It makes n²−n exact as a natural subtraction. The bounds on i make 6i−4 and each Pochhammer length nonnegative.",
+      "nonvacuity": "The hypothesis is attained at n=1. Factorial and rising-factorial denominators are strictly positive for all admissible sizes.",
+      "quantifiers": "The statement is universally quantified over natural n with 1≤n.",
+      "scope_and_credit": "The conjecture is due to Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser (2024). The same evaluation occurs in (10.8). Qipin Chen, Shane Chern and Atsuro Yoshida later proved its Gamma-product form for n≥1 in Theorem 5.1, (5.2), of arXiv:2507.15665v2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5dccc020695ddf88c9612fdb28542fe58aa1a09d8ea625d77650d6d50e8f0d1f",
+  "repository": "lean4human/L4H-20261208-105913-DA6C-KKSConjecture21ZeroShiftDeterminant",
+  "reviewer_operation": "site-review-rtE67WfAMdOnBw6Tbug9HmoulDicRu7KnnODltA_sew",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean declaration include the whole equation (10.1) for all n≥1, with both binomial terms, all four denominator products and every residue. For (10.8), the Gamma recurrence reduces each fractional Gamma ratio to the inverse of ((i+3)/4)_{i−1}. Grouping the positive integer numerators of these rising factors by their residues and separating multiples of five yields the four denominator products of (10.1). The integer Gamma factors yield the remaining factorial factors. This gives the same identity as Theorem 5.1, (5.2) of the later paper, with the same generalized binomial convention and range. Frozen Target.lean was compiled independently.",
+  "source_digest": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c",
+  "target_id": "proposition"
+}

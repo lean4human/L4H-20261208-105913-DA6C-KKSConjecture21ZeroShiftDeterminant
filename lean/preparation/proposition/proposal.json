@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "D_n=\\det_{0\\le i,j\\le n-1}\\left(\n2^i\\binom{i+4j+3}{4j+3}+\\binom{-i+4j+3}{4j+3}\n\\right).",
+      "id": "zero-shift-determinant",
+      "lean_fragment": "noncomputable def KKSConjecture21.det (n : ℕ) : ℝ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℝ) ^ i.val * Ring.choose ((i.val : ℝ) + 4 * (j.val : ℝ) + 3) (4 * j.val + 3) +\n      Ring.choose (-(i.val : ℝ) + 4 * (j.val : ℝ) + 3) (4 * j.val + 3)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x$ and an integer $p\\ge 0$, use $\\binom{x}{p}=\\frac{\\prod_{k=0}^{p-1}(x-k)}{p!}$ and $(x)_p=\\prod_{k=0}^{p-1}(x+k)$. Empty products equal $1$. The binomial coefficient is $0$ for $p<0$, as in (1.2). For real $t$, interpret fractional powers by $5^t=\\exp(t\\log 5)$.",
+      "id": "rising-factorial",
+      "lean_fragment": "noncomputable def KKSConjecture21.rising (x : ℝ) (length : ℕ) : ℝ :=\n  ∏ k ∈ Finset.range length, (x + (k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_n&=\n\\begin{cases}\n5^{3/8}, & n=4m-3,\\\\\n1, & n=4m-2,\\\\\n5^{-1/8}, & n=4m-1,\\\\\n1, & n=4m.\n\\end{cases}",
+      "id": "residue-factor",
+      "lean_fragment": "noncomputable def KKSConjecture21.residueFactor (n : ℕ) : ℝ :=\n  match n % 4 with\n  | 1 => Real.rpow 5 (3 / 8)\n  | 2 => 1\n  | 3 => Real.rpow 5 (-1 / 8)\n  | _ => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $B_n$ for the following product of rising factorials.\n\n$$\n\\begin{aligned}\nB_n={}&\n\\prod_{i=1}^{\\lfloor(n+3)/4\\rfloor}(\\tfrac15)_{n+3-4i}\n\\prod_{i=1}^{\\lfloor(n+2)/4\\rfloor}(\\tfrac25)_{n+2-4i}\\\\\n&{}\\times\n\\prod_{i=1}^{\\lfloor(n+1)/4\\rfloor}(\\tfrac35)_{n+1-4i}\n\\prod_{i=1}^{\\lfloor n/4\\rfloor}(\\tfrac45)_{n-4i}.\n\\end{aligned}\n$$\n\nShow that the identity below holds for every $n\\ge 1$, where $m$ is a positive integer in each residue case.\n\n$$\n\\begin{aligned}\nD_n&=\\frac{2^{n^2-n+1}3^{2n}5^{-\\frac58 n^2+\\frac54 n}(2n)!(\\tfrac23)_n}{B_n}\n\\left(\\prod_{i=1}^{n}\\frac{(6i-4)!}{(5i)!}\\right)\\rho_n,\\\\[4pt]",
+      "id": "all-positive-sizes-product",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    KKSConjecture21.det n =\n      ((2 : ℝ) ^ (n ^ 2 - n + 1) * (3 : ℝ) ^ (2 * n) *\n        Real.rpow 5 (-(5 / 8) * (n : ℝ) ^ 2 + (5 / 4) * (n : ℝ)) *\n        (Nat.factorial (2 * n) : ℝ) * KKSConjecture21.rising (2 / 3) n *\n        (∏ i ∈ Finset.Icc 1 n,\n          (Nat.factorial (6 * i - 4) : ℝ) / (Nat.factorial (5 * i) : ℝ))) /\n      ((∏ i ∈ Finset.Icc 1 ((n + 3) / 4), KKSConjecture21.rising (1 / 5) (n + 3 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 ((n + 2) / 4), KKSConjecture21.rising (2 / 5) (n + 2 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 ((n + 1) / 4), KKSConjecture21.rising (3 / 5) (n + 1 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 (n / 4), KKSConjecture21.rising (4 / 5) (n - 4 * i))) *\n      KKSConjecture21.residueFactor n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db1aeb65c941448d5bb5d805214df932c6bf8777",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 21 gives a closed product for the zero-shift determinant at every positive size. Its four residue factors give the factorial and rising-factorial form of the Gamma product in (10.8).",
+      "credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed the identity in arXiv:2401.08481v1 (2024). Qipin Chen, Shane Chern and Atsuro Yoshida proved the equivalent Gamma-product form in arXiv:2507.15665v2 (2025), Theorem 5.1, equation (5.2), with computational details in KKS1008.",
+      "motivation": "The authors varied the binomial determinant arising from Di Francesco’s work on twenty-vertex configurations by taking column step four in §10.",
+      "statement": "Let $n$ be a positive integer and let $D_n$ be the real determinant below.\n\n$$\nD_n=\\det_{0\\le i,j\\le n-1}\\left(\n2^i\\binom{i+4j+3}{4j+3}+\\binom{-i+4j+3}{4j+3}\n\\right).\n$$\n\nWrite $B_n$ for the following product of rising factorials.\n\n$$\n\\begin{aligned}\nB_n={}&\n\\prod_{i=1}^{\\lfloor(n+3)/4\\rfloor}(\\tfrac15)_{n+3-4i}\n\\prod_{i=1}^{\\lfloor(n+2)/4\\rfloor}(\\tfrac25)_{n+2-4i}\\\\\n&{}\\times\n\\prod_{i=1}^{\\lfloor(n+1)/4\\rfloor}(\\tfrac35)_{n+1-4i}\n\\prod_{i=1}^{\\lfloor n/4\\rfloor}(\\tfrac45)_{n-4i}.\n\\end{aligned}\n$$\n\nShow that the identity below holds for every $n\\ge 1$, where $m$ is a positive integer in each residue case.\n\n$$\n\\begin{aligned}\nD_n&=\\frac{2^{n^2-n+1}3^{2n}5^{-\\frac58 n^2+\\frac54 n}(2n)!(\\tfrac23)_n}{B_n}\n\\left(\\prod_{i=1}^{n}\\frac{(6i-4)!}{(5i)!}\\right)\\rho_n,\\\\[4pt]\n\\rho_n&=\n\\begin{cases}\n5^{3/8}, & n=4m-3,\\\\\n1, & n=4m-2,\\\\\n5^{-1/8}, & n=4m-1,\\\\\n1, & n=4m.\n\\end{cases}\n\\end{aligned}\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 21 on the zero-shift determinant"
+    },
+    "zh": {
+      "contribution": "猜想 21 求出每个正整数阶的零位移行列式。四类余数因子把式 (10.8) 的 Gamma 乘积写成阶乘和上升阶乘。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 于 2024 年在 arXiv:2401.08481v1 提出该恒等式。Qipin Chen、Shane Chern 和 Atsuro Yoshida 于 2025 年在 arXiv:2507.15665v2 定理 5.1、式 (5.2) 证明等价的 Gamma 乘积形式，计算细节见 KKS1008。",
+      "motivation": "原作者在第 10 节将源自 Di Francesco 二十顶点构型研究的二项式行列式推广到列步长为四的情形。",
+      "statement": "设 $n$ 为正整数，$D_n$ 为下列实数域上的行列式。\n\n$$\nD_n=\\det_{0\\le i,j\\le n-1}\\left(\n2^i\\binom{i+4j+3}{4j+3}+\\binom{-i+4j+3}{4j+3}\n\\right).\n$$\n\n用 $B_n$ 表示下列上升阶乘的乘积。\n\n$$\n\\begin{aligned}\nB_n={}&\n\\prod_{i=1}^{\\lfloor(n+3)/4\\rfloor}(\\tfrac15)_{n+3-4i}\n\\prod_{i=1}^{\\lfloor(n+2)/4\\rfloor}(\\tfrac25)_{n+2-4i}\\\\\n&{}\\times\n\\prod_{i=1}^{\\lfloor(n+1)/4\\rfloor}(\\tfrac35)_{n+1-4i}\n\\prod_{i=1}^{\\lfloor n/4\\rfloor}(\\tfrac45)_{n-4i}.\n\\end{aligned}\n$$\n\n证明对每个 $n\\ge 1$，下列恒等式成立。各余数情形中的 $m$ 都是正整数。\n\n$$\n\\begin{aligned}\nD_n&=\\frac{2^{n^2-n+1}3^{2n}5^{-\\frac58 n^2+\\frac54 n}(2n)!(\\tfrac23)_n}{B_n}\n\\left(\\prod_{i=1}^{n}\\frac{(6i-4)!}{(5i)!}\\right)\\rho_n,\\\\[4pt]\n\\rho_n&=\n\\begin{cases}\n5^{3/8}, & n=4m-3,\\\\\n1, & n=4m-2,\\\\\n5^{-1/8}, & n=4m-1,\\\\\n1, & n=4m.\n\\end{cases}\n\\end{aligned}\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser 猜想 21 的零位移行列式求值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105913-DA6C-KKSConjecture21ZeroShiftDeterminant",
+  "review_scope": {
+    "boundary_cases": "n=1 is included, n=1 through 4 realize the four residues, and all denominator lengths are natural on the specified range. Empty products are 1.",
+    "correspondence": {
+      "conclusion": "The zero-shift determinant equals the displayed factorial product times its mod-four factor.",
+      "correspondence": "The real matrix and positive-base real powers agree with (10.1), and the four Finset.Icc products encode the floor bounds and initial empty products.",
+      "definitions": "Equation (1.2) and the Pochhammer convention after (1.4) give the matrix entries and the rising factors.",
+      "hypotheses": "Positive integer n only, with the indices and product limits determined by n.",
+      "reviewer": "site-review-rtE67WfAMdOnBw6Tbug9HmoulDicRu7KnnODltA_sew",
+      "scope": "One product evaluation for G_{3,0,3,3}, at every n≥1. The same product appears in (10.8) after application of the Gamma recurrence and regrouping of positive factors by residue.",
+      "source_statement": "arXiv:2401.08481v1, §10, Conjecture 21, equation (10.1), p. 32, with the equivalent form in Conjecture 23, equation (10.8), p. 33."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports provide the generalized binomial, determinant and real power.",
+    "domains": "Matrix sizes and finite indices are natural. The determinant, generalized binomial entries and product values are real. Upper binomial arguments can be negative.",
+    "nonvacuity": "Each positive size gives a defined determinant and a positive, nonzero denominator. At n=1 the determinant and both forms of the product are 2.",
+    "preparer": "site-publication-db1aeb65c941448d5bb5d805214df932c6bf8777",
+    "reviewer": "site-review-rtE67WfAMdOnBw6Tbug9HmoulDicRu7KnnODltA_sew",
+    "source_sha256": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c",
+    "target_digest": "4494fb05044592ed37100e7f310b5b54d1524953627c6cb56932450bc48ea576"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §10, Conjecture 21, equation (10.1), printed/PDF p. 32. Equivalent form in Conjecture 23, equation (10.8), printed/PDF p. 33.",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed (10.1) in 2024 and restated it in Gamma-product form in (10.8). Qipin Chen, Shane Chern and Atsuro Yoshida proved (10.8) for all n ≥ 1 in arXiv:2507.15665v2, Theorem 5.1, equation (5.2), using the holonomic Ansatz with modular reduction. The Gamma recurrence and a regrouping of the positive factors by residue modulo four give (10.1).",
+    "revision": "db1aeb65c941448d5bb5d805214df932c6bf8777",
+    "sha256": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c"
+  },
+  "source_digest": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c",
+  "sources": {
+    "README.md": {
+      "sha256": "f5fe45e7c182d095787560983b97314a14a3f38197a030f00e1af79db3e2245c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Binomial\n\nopen scoped BigOperators\n\n/-- The determinant on the left of (10.1), with the binomial convention (1.2). -/\nnoncomputable def KKSConjecture21.det (n : ℕ) : ℝ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℝ) ^ i.val * Ring.choose ((i.val : ℝ) + 4 * (j.val : ℝ) + 3) (4 * j.val + 3) +\n      Ring.choose (-(i.val : ℝ) + 4 * (j.val : ℝ) + 3) (4 * j.val + 3)).det\n\n/-- The rising factorial, including the empty product at length zero. -/\nnoncomputable def KKSConjecture21.rising (x : ℝ) (length : ℕ) : ℝ :=\n  ∏ k ∈ Finset.range length, (x + (k : ℝ))\n\n/-- The correction factor in (10.1), by residue modulo four. -/\nnoncomputable def KKSConjecture21.residueFactor (n : ℕ) : ℝ :=\n  match n % 4 with\n  | 1 => Real.rpow 5 (3 / 8)\n  | 2 => 1\n  | 3 => Real.rpow 5 (-1 / 8)\n  | _ => 1\n\n/-- Conjecture 21, equation (10.1), in arXiv:2401.08481v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    KKSConjecture21.det n =\n      ((2 : ℝ) ^ (n ^ 2 - n + 1) * (3 : ℝ) ^ (2 * n) *\n        Real.rpow 5 (-(5 / 8) * (n : ℝ) ^ 2 + (5 / 4) * (n : ℝ)) *\n        (Nat.factorial (2 * n) : ℝ) * KKSConjecture21.rising (2 / 3) n *\n        (∏ i ∈ Finset.Icc 1 n,\n          (Nat.factorial (6 * i - 4) : ℝ) / (Nat.factorial (5 * i) : ℝ))) /\n      ((∏ i ∈ Finset.Icc 1 ((n + 3) / 4), KKSConjecture21.rising (1 / 5) (n + 3 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 ((n + 2) / 4), KKSConjecture21.rising (2 / 5) (n + 2 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 ((n + 1) / 4), KKSConjecture21.rising (3 / 5) (n + 1 - 4 * i)) *\n       (∏ i ∈ Finset.Icc 1 (n / 4), KKSConjecture21.rising (4 / 5) (n - 4 * i))) *\n      KKSConjecture21.residueFactor n\n",
+    "state": "preparing",
+    "target_digest": "4494fb05044592ed37100e7f310b5b54d1524953627c6cb56932450bc48ea576"
+  },
+  "target_id": "proposition"
+}
